@@ -10,3 +10,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+server:
+  address: ${IP_ADDRESS}
+  port: ${Port}
