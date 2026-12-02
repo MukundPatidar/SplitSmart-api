@@ -13,4 +13,4 @@ spring:
 
 server:
   address: ${IP_ADDRESS}
-  port: ${Port}
+  port: ${PORT}

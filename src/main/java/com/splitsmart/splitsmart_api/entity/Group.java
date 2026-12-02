@@ -40,6 +40,7 @@ public class Group {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "created_by", nullable = false)
+    @Setter
     private User createdBy;
 
     @CreationTimestamp
