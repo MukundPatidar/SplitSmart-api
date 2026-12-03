@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.splitsmart.splitsmart_api.dto.AuthResponse;
 import com.splitsmart.splitsmart_api.dto.LoginRequest;
 import com.splitsmart.splitsmart_api.dto.UserCreateRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
@@ -27,30 +26,21 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<AuthResponse> signup(@Valid @RequestBody UserCreateRequest request) {
+    public ResponseEntity<UserResponse> signup(@Valid @RequestBody UserCreateRequest request) {
         final UserResponse userResponse = authService.signup(request);
 
-        final AuthResponse authResponse = 
-        new AuthResponse(
-            "access_token",
-            "Bearer",
-            userResponse
-        );
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(authResponse);
+        return ResponseEntity.status(HttpStatus.CREATED).body(userResponse);
     }
 
     @PostMapping("/login")
     public ResponseEntity<UserResponse> login(@Valid @RequestBody LoginRequest request) {
         final User user = authService.authenticate(request);
 
-        final UserResponse userResponse =
-         new UserResponse(
-            user.getId(),
-            user.getName(),
-            user.getMobileNo(),
-            user.getCreatedAt()
-        );
+        final UserResponse userResponse = new UserResponse(
+                user.getId(),
+                user.getName(),
+                user.getMobileNo(),
+                user.getCreatedAt());
 
         return ResponseEntity.status(HttpStatus.OK).body(userResponse);
     }
