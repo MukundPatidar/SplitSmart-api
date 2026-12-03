@@ -8,6 +8,7 @@ public class SplitsmartApiApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(SplitsmartApiApplication.class, args);
+		System.out.println("\n\n\n\nServer is started\n\n\n\n");
 	}
 
 }
