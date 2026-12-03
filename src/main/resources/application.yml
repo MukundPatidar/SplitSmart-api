@@ -14,3 +14,9 @@ spring:
 server:
   address: ${IP_ADDRESS}
   port: ${PORT}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 3600000
+    
