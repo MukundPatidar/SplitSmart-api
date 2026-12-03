@@ -24,8 +24,7 @@ public class JwtService {
             @Value("${app.jwt.expiration-ms}") long expirationMs) {
 
         this.secretKey = Keys.hmacShaKeyFor(
-            Decoders.BASE64.decode(secret)
-        );
+                Decoders.BASE64.decode(secret));
 
         this.expirationMs = expirationMs;
     }
@@ -35,10 +34,22 @@ public class JwtService {
         Date expiration = new Date(now.getTime() + expirationMs);
 
         return Jwts.builder()
-                    .subject(user.getId().toString())
-                    .issuedAt(now)
-                    .expiration(expiration)
-                    .signWith(secretKey)
-                    .compact();
+                .subject(user.getId().toString())
+                .issuedAt(now)
+                .expiration(expiration)
+                .signWith(secretKey)
+                .compact();
+    }
+
+    public Long extractUserId(String token) {
+
+        String subject = Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+
+        return Long.parseLong(subject);
     }
 }
