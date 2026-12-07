@@ -3,6 +3,7 @@ package com.splitsmart.splitsmart_api.entity;
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -39,13 +40,20 @@ public class User {
     @Setter
     private String mobileNo;
 
-    @Column(name = "password_hash", nullable = false)
+    @Column(name = "password_hash")
     @ToString.Exclude
     @Setter
     private String passwordHash;
+
+    @Setter 
+    @Column(nullable = false)
+    private boolean isRegistered;
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
 }

@@ -55,7 +55,6 @@ public class UserService {
         return new UserResponse(
                 user.getId(),
                 user.getName(),
-                user.getMobileNo(),
-                user.getCreatedAt());
+                user.getMobileNo());
     }
 }

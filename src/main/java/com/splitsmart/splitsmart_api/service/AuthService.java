@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import com.splitsmart.splitsmart_api.dto.AuthResponse;
 import com.splitsmart.splitsmart_api.dto.LoginRequest;
 import com.splitsmart.splitsmart_api.dto.SignupRequest;
-import com.splitsmart.splitsmart_api.dto.SignupRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
 import com.splitsmart.splitsmart_api.entity.User;
 import com.splitsmart.splitsmart_api.repository.UserRepository;
@@ -50,16 +49,10 @@ public class AuthService {
 
         final String token = jwtService.generateToken(user);
 
-        final UserResponse userResponse = new UserResponse(
-                user.getId(),
-                user.getName(),
-                user.getMobileNo(),
-                user.getCreatedAt());
-
         return new AuthResponse(
             token,
             "Bearer",
-            userResponse
+            UserResponse.fromUser(user)
         );
     }
 }
