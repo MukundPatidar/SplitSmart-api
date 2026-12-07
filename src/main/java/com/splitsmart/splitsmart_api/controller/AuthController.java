@@ -7,10 +7,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.splitsmart.splitsmart_api.dto.AuthResponse;
 import com.splitsmart.splitsmart_api.dto.LoginRequest;
 import com.splitsmart.splitsmart_api.dto.UserCreateRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
-import com.splitsmart.splitsmart_api.entity.User;
 import com.splitsmart.splitsmart_api.service.AuthService;
 
 import jakarta.validation.Valid;
@@ -33,15 +33,10 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserResponse> login(@Valid @RequestBody LoginRequest request) {
-        final User user = authService.authenticate(request);
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        
+        final AuthResponse authResponse = authService.login(request);
 
-        final UserResponse userResponse = new UserResponse(
-                user.getId(),
-                user.getName(),
-                user.getMobileNo(),
-                user.getCreatedAt());
-
-        return ResponseEntity.status(HttpStatus.OK).body(userResponse);
+        return ResponseEntity.status(HttpStatus.OK).body(authResponse);
     }
 }

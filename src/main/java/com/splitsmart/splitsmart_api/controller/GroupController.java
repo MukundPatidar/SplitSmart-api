@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.splitsmart.splitsmart_api.dto.GroupCreateRequest;
@@ -28,13 +27,10 @@ public class GroupController {
         this.groupService = groupService;
     }
 
-    // creatorUserId is a temporary request param until Phase 3 derives the
-    // current user from the JWT instead of a caller-supplied id.
     @PostMapping
     public ResponseEntity<GroupResponse> createGroup(
-            @RequestParam Long creatorUserId,
             @Valid @RequestBody GroupCreateRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(groupService.createGroup(creatorUserId, request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(groupService.createGroup(request));
     }
 
     @GetMapping("/{id}")
