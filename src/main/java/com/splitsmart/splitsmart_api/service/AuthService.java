@@ -28,11 +28,18 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    public UserResponse signup(SignupRequest request) {
-        return userService.createUser(request);
+    public AuthResponse signup(SignupRequest request) {
+        final UserResponse userResponse = userService.createUser(request);
+
+        final String token = jwtService.generateToken(userResponse.id());
+
+        return new AuthResponse(
+                token,
+                "Bearer",
+                userResponse);
     }
 
-    public User authenticate(LoginRequest request) {
+    public UserResponse authenticate(LoginRequest request) {
 
         final User user = userRepository.findByMobileNo(request.mobileNo())
                 .orElseThrow(() -> new BadCredentialsException("Invalid mobile number or password"));
@@ -41,18 +48,17 @@ public class AuthService {
             throw new BadCredentialsException("Invalid mobile number or password");
         }
 
-        return user;
+        return UserResponse.fromUser(user);
     }
 
     public AuthResponse login(LoginRequest request) {
-        final User user = authenticate(request);
+        final UserResponse userResponse = authenticate(request);
 
-        final String token = jwtService.generateToken(user);
+        final String token = jwtService.generateToken(userResponse.id());
 
         return new AuthResponse(
-            token,
-            "Bearer",
-            UserResponse.fromUser(user)
-        );
+                token,
+                "Bearer",
+                userResponse);
     }
 }

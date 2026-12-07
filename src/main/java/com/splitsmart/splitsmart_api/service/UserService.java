@@ -1,7 +1,5 @@
 package com.splitsmart.splitsmart_api.service;
 
-import java.util.List;
-
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -33,28 +31,13 @@ public class UserService {
         user.setMobileNo(request.mobileNo());
         user.setPasswordHash(passwordEncoder.encode(request.password()));
 
-        final User savedUser = userRepository.save(user);
-
-        return toResponse(savedUser);
+        return UserResponse.fromUser(userRepository.save(user));
     }
 
     public UserResponse getUserById(Long id) {
         final User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("There no user of this ID: " + id));
 
-        return toResponse(user);
-    }
-
-    public List<UserResponse> getAllUsers() {
-        return userRepository.findAll().stream()
-                .map(this::toResponse)
-                .toList();
-    }
-
-    UserResponse toResponse(User user) {
-        return new UserResponse(
-                user.getId(),
-                user.getName(),
-                user.getMobileNo());
+        return UserResponse.fromUser(user);
     }
 }
