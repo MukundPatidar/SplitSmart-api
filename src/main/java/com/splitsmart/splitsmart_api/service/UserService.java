@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.splitsmart.splitsmart_api.dto.UserCreateRequest;
+import com.splitsmart.splitsmart_api.dto.SignupRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
 import com.splitsmart.splitsmart_api.entity.User;
 import com.splitsmart.splitsmart_api.exception.DuplicateResourceException;
@@ -23,7 +23,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public UserResponse createUser(UserCreateRequest request) {
+    public UserResponse createUser(SignupRequest request) {
         if (userRepository.findByMobileNo(request.mobileNo()).isPresent()) {
             throw new DuplicateResourceException("User with this mobile number already exists: " + request.mobileNo());
         }

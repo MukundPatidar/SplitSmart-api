@@ -6,7 +6,8 @@ import org.springframework.stereotype.Service;
 
 import com.splitsmart.splitsmart_api.dto.AuthResponse;
 import com.splitsmart.splitsmart_api.dto.LoginRequest;
-import com.splitsmart.splitsmart_api.dto.UserCreateRequest;
+import com.splitsmart.splitsmart_api.dto.SignupRequest;
+import com.splitsmart.splitsmart_api.dto.SignupRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
 import com.splitsmart.splitsmart_api.entity.User;
 import com.splitsmart.splitsmart_api.repository.UserRepository;
@@ -28,7 +29,7 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    public UserResponse signup(UserCreateRequest request) {
+    public UserResponse signup(SignupRequest request) {
         return userService.createUser(request);
     }
 

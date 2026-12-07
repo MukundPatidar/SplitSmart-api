@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.splitsmart.splitsmart_api.dto.AuthResponse;
 import com.splitsmart.splitsmart_api.dto.LoginRequest;
-import com.splitsmart.splitsmart_api.dto.UserCreateRequest;
+import com.splitsmart.splitsmart_api.dto.SignupRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
 import com.splitsmart.splitsmart_api.service.AuthService;
 
@@ -26,7 +26,7 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<UserResponse> signup(@Valid @RequestBody UserCreateRequest request) {
+    public ResponseEntity<UserResponse> signup(@Valid @RequestBody SignupRequest request) {
         final UserResponse userResponse = authService.signup(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(userResponse);
