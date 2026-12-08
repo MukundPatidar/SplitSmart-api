@@ -44,7 +44,8 @@ public class AuthService {
         final User user = userRepository.findByMobileNo(request.mobileNo())
                 .orElseThrow(() -> new BadCredentialsException("Invalid mobile number or password"));
 
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+        if (!user.isRegistered() || user.getPasswordHash() == null
+                || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new BadCredentialsException("Invalid mobile number or password");
         }
 

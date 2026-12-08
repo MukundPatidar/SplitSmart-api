@@ -2,6 +2,7 @@ package com.splitsmart.splitsmart_api.service;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.splitsmart.splitsmart_api.dto.SignupRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
@@ -21,15 +22,25 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    @Transactional
     public UserResponse createUser(SignupRequest request) {
-        if (userRepository.findByMobileNo(request.mobileNo()).isPresent()) {
-            throw new DuplicateResourceException("User with this mobile number already exists: " + request.mobileNo());
-        }
+        final User user = userRepository.findByMobileNo(request.mobileNo())
+                .map(existing -> {
+                    if (existing.isRegistered()) {
+                        throw new DuplicateResourceException(
+                                "User with this mobile number already exists: " + request.mobileNo());
+                    }
+                    return existing;
+                })
+                .orElseGet(() -> {
+                    final User newUser = new User();
+                    newUser.setMobileNo(request.mobileNo());
+                    return newUser;
+                });
 
-        final User user = new User();
         user.setName(request.name());
-        user.setMobileNo(request.mobileNo());
         user.setPasswordHash(passwordEncoder.encode(request.password()));
+        user.setRegistered(true);
 
         return UserResponse.fromUser(userRepository.save(user));
     }
