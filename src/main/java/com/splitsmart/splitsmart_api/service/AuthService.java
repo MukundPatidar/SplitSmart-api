@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.splitsmart.splitsmart_api.dto.AuthResponse;
 import com.splitsmart.splitsmart_api.dto.LoginRequest;
-import com.splitsmart.splitsmart_api.dto.UserCreateRequest;
+import com.splitsmart.splitsmart_api.dto.SignupRequest;
 import com.splitsmart.splitsmart_api.dto.UserResponse;
 import com.splitsmart.splitsmart_api.entity.User;
 import com.splitsmart.splitsmart_api.repository.UserRepository;
@@ -28,37 +28,38 @@ public class AuthService {
         this.jwtService = jwtService;
     }
 
-    public UserResponse signup(UserCreateRequest request) {
-        return userService.createUser(request);
+    public AuthResponse signup(SignupRequest request) {
+        final UserResponse userResponse = userService.createUser(request);
+
+        final String token = jwtService.generateToken(userResponse.id());
+
+        return new AuthResponse(
+                token,
+                "Bearer",
+                userResponse);
     }
 
-    public User authenticate(LoginRequest request) {
+    public UserResponse authenticate(LoginRequest request) {
 
         final User user = userRepository.findByMobileNo(request.mobileNo())
                 .orElseThrow(() -> new BadCredentialsException("Invalid mobile number or password"));
 
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+        if (!user.isRegistered() || user.getPasswordHash() == null
+                || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
             throw new BadCredentialsException("Invalid mobile number or password");
         }
 
-        return user;
+        return UserResponse.fromUser(user);
     }
 
     public AuthResponse login(LoginRequest request) {
-        final User user = authenticate(request);
+        final UserResponse userResponse = authenticate(request);
 
-        final String token = jwtService.generateToken(user);
-
-        final UserResponse userResponse = new UserResponse(
-                user.getId(),
-                user.getName(),
-                user.getMobileNo(),
-                user.getCreatedAt());
+        final String token = jwtService.generateToken(userResponse.id());
 
         return new AuthResponse(
-            token,
-            "Bearer",
-            userResponse
-        );
+                token,
+                "Bearer",
+                userResponse);
     }
 }
