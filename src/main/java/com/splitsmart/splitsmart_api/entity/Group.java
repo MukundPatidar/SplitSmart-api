@@ -4,13 +4,8 @@ import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
-import com.splitsmart.splitsmart_api.utils.enums.GroupType;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -46,16 +41,7 @@ public class Group {
     @Setter
     @Column(columnDefinition = "TEXT")
     private String description;
-
-    @Setter
-    @Enumerated(EnumType.STRING)
-    @Column(name = "group_type", nullable = false, length = 20)
-    private GroupType groupType;
-
-    @Setter
-    @Column(name = "direct_pair_key", unique = true, length = 50)
-    private String directPairKey;
-
+    
     @Setter
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

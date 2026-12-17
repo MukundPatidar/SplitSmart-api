@@ -1,12 +1,22 @@
 package com.splitsmart.splitsmart_api.dto;
 
-import com.splitsmart.splitsmart_api.utils.enums.GroupType;
+import com.splitsmart.splitsmart_api.entity.Group;
+import com.splitsmart.splitsmart_api.entity.User;
 
 public record GroupResponse(
         Long id,
         String name,
         String description,
-        GroupType groupType,
-        String directPairKey,
+        User createdBy,
         boolean isArchived
-) {}
+) {
+    public static GroupResponse fromGroup(Group group) {
+        return new GroupResponse(
+                group.getId(),
+                group.getName(),
+                group.getDescription(),
+                group.getCreatedBy(),
+                group.isArchived()
+        );
+    }
+}
