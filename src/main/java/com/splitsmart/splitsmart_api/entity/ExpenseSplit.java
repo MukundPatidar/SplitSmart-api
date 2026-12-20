@@ -49,8 +49,4 @@ public class ExpenseSplit {
     @Setter
     @Column(name = "owed_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal owedAmount;
-
-    @Setter
-    @Column(name = "share_percentage", precision = 5, scale = 2)
-    private BigDecimal sharePercentage;
 }

@@ -53,10 +53,6 @@ public class GroupMember {
     private User user;
 
     @Setter
-    @Column(name = "display_name", length = 100)
-    private String displayName;
-
-    @Setter
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private GroupRole role = GroupRole.MEMBER;
