@@ -55,13 +55,13 @@ public class Expense {
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "paid_by", nullable = false)
-    private User paidBy;
+    private GroupMember paidBy;
 
     @Setter
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "created_by", nullable = false)
-    private User createdBy;
+    private GroupMember createdBy;
 
     @Setter
     @ToString.Exclude

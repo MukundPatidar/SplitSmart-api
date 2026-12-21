@@ -43,8 +43,8 @@ public class ExpenseSplit {
     @Setter
     @ToString.Exclude
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @JoinColumn(name = "group_member_id", nullable = false)
+    private GroupMember member;
 
     @Setter
     @Column(name = "owed_amount", nullable = false, precision = 12, scale = 2)
