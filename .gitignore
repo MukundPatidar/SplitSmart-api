@@ -36,3 +36,4 @@ build/
 .env
 run.sh
 run.ps1
+create-module.ps1
