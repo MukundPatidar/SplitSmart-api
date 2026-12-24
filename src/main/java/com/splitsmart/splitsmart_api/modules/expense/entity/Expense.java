@@ -3,10 +3,7 @@ package com.splitsmart.splitsmart_api.modules.expense.entity;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
-import com.splitsmart.splitsmart_api.modules.expense_split.entity.ExpenseSplit;
 import com.splitsmart.splitsmart_api.modules.group.entity.Group;
 import com.splitsmart.splitsmart_api.modules.group_member.entity.GroupMember;
 import com.splitsmart.splitsmart_api.modules.category.entity.Category;
@@ -15,7 +12,6 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import com.splitsmart.splitsmart_api.utils.enums.SplitType;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -26,7 +22,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -97,10 +92,6 @@ public class Expense {
     @Setter
     @Column(name = "is_deleted", nullable = false)
     private boolean isDeleted = false;
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "expense", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ExpenseSplit> splits = new ArrayList<>();
 
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)

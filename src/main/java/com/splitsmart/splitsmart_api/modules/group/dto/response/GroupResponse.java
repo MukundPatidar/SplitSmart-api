@@ -1,6 +1,5 @@
-package com.splitsmart.splitsmart_api.modules.expense.dto.response;
+package com.splitsmart.splitsmart_api.modules.group.dto.response;
 
-import com.splitsmart.splitsmart_api.modules.group_member.dto.response.GroupMemberResponse;
 import com.splitsmart.splitsmart_api.modules.user.dto.response.UserResponse;
 import com.splitsmart.splitsmart_api.modules.group.entity.Group;
 
@@ -11,8 +10,6 @@ public record GroupResponse(
         Long id,
         String name,
         String description,
-        List<GroupMemberResponse> members,
-        List<ExpenseResponse> expenses,
         UserResponse createdBy,
         boolean isArchived,
         LocalDateTime createdAt,
@@ -25,8 +22,6 @@ public record GroupResponse(
                 group.getId(),
                 group.getName(),
                 group.getDescription(),
-                GroupMemberResponse.fromGroupMembers(group.getMembers()),
-                ExpenseResponse.fromExpenses(group.getExpenses()),
                 UserResponse.fromUser(group.getCreatedBy()),
                 group.isArchived(),
                 group.getCreatedAt(),

@@ -1,7 +1,6 @@
 package com.splitsmart.splitsmart_api.modules.expense.dto.response;
 
 import com.splitsmart.splitsmart_api.modules.category.dto.response.CategoryResponse;
-import com.splitsmart.splitsmart_api.modules.expense_split.dto.response.ExpenseSplitResponse;
 import com.splitsmart.splitsmart_api.modules.group_member.dto.response.GroupMemberResponse;
 import com.splitsmart.splitsmart_api.modules.expense.entity.Expense;
 import com.splitsmart.splitsmart_api.utils.enums.SplitType;
@@ -19,8 +18,7 @@ public record ExpenseResponse(
 		BigDecimal totalAmount,
 		SplitType splitType,
 		LocalDate expenseDate,
-		String note,
-		List<ExpenseSplitResponse> expenseSplits
+		String note
 ) {
 	public static ExpenseResponse fromExpense(Expense expense) {
 		if (expense == null) return null;
@@ -34,8 +32,7 @@ public record ExpenseResponse(
 				expense.getTotalAmount(),
 				expense.getSplitType(),
 				expense.getExpenseDate(),
-				expense.getNotes(),
-				ExpenseSplitResponse.fromExpenseSplits(expense.getSplits())
+				expense.getNotes()
 		);
 	}
 

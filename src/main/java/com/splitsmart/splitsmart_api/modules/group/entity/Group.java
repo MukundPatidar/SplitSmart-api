@@ -1,12 +1,7 @@
 package com.splitsmart.splitsmart_api.modules.group.entity;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-
-import com.splitsmart.splitsmart_api.modules.group_member.entity.GroupMember;
 import com.splitsmart.splitsmart_api.modules.user.entity.User;
-import com.splitsmart.splitsmart_api.modules.expense.entity.Expense;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
@@ -38,14 +33,6 @@ public class Group {
     @Setter
     @Column(columnDefinition = "TEXT")
     private String description;
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<GroupMember> members = new ArrayList<>();
-
-    @ToString.Exclude
-    @OneToMany(mappedBy = "group", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Expense> expenses = new ArrayList<>();
 
     @Setter
     @ToString.Exclude

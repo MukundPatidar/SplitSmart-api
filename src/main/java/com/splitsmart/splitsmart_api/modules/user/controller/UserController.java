@@ -24,7 +24,7 @@ public class UserController {
 	public ResponseEntity<UserResponse> getUserById() {
 		final Long userId = currentUser.getUserId();
 		return ResponseEntity.ok(
-				UserResponse.fromUser(userService.getUserById(userId))
+				UserResponse.fromUser(userService.getUserRefById(userId))
 		);
 	}
 }

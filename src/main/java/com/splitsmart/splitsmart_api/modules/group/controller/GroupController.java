@@ -1,9 +1,8 @@
 package com.splitsmart.splitsmart_api.modules.group.controller;
 
-import com.splitsmart.splitsmart_api.modules.expense.dto.response.GroupResponse;
+import com.splitsmart.splitsmart_api.modules.group.dto.response.GroupResponse;
 import com.splitsmart.splitsmart_api.modules.group.dto.request.GroupRequest;
 import com.splitsmart.splitsmart_api.modules.group.service.GroupService;
-import com.splitsmart.splitsmart_api.security.CurrentUser;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +16,7 @@ public class GroupController {
 
 	private final GroupService groupService;
 
-	public GroupController(GroupService groupService, CurrentUser currentUser) {
+	public GroupController(GroupService groupService) {
 		this.groupService = groupService;
 	}
 
