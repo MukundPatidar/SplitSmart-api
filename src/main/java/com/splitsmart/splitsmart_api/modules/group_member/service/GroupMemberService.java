@@ -29,7 +29,7 @@ public class GroupMemberService {
 		Group groupRef = groupRepository.getReferenceById(request.groupId());
 		User userRef = userService.getUserRefById(request.userId());
 
-		boolean exists = groupMemberRepository.existsByGroupIdAndUserId(request.groupId(), request.userId());
+		boolean exists = isExists(request.groupId(), request.userId());
 		if (exists) throw new DuplicateResourceException("This member already exists in this group");
 
 		GroupMember groupMember = new GroupMember();
@@ -40,5 +40,9 @@ public class GroupMemberService {
 		groupMember.setActive(true);
 
 		return groupMemberRepository.save(groupMember);
+	}
+
+	public boolean isExists(Long groupId, Long userId) {
+		return groupMemberRepository.existsByGroupIdAndUserId(groupId, userId);
 	}
 }

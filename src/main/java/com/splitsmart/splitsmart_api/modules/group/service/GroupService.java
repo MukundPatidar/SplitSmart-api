@@ -11,6 +11,7 @@ import com.splitsmart.splitsmart_api.modules.user.service.UserService;
 import com.splitsmart.splitsmart_api.security.CurrentUser;
 import com.splitsmart.splitsmart_api.utils.enums.GroupRole;
 import jakarta.transaction.Transactional;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -63,6 +64,12 @@ public class GroupService {
 	}
 
 	public Group getGroup(Long groupId) {
+		Long userId = currentUser.getUserId();
+		boolean isMember = groupMemberService.isExists(groupId, userId);
+
+		if (!isMember)
+			throw new AccessDeniedException("You are not authorized to access this group");
+
 		return groupRepository.findById(groupId).orElseThrow(
 				() -> new ResourceNotFoundException("There is no group of this id: " + groupId)
 		);
